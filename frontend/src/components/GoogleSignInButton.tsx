@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import axios from 'axios';
 import Script from 'next/script';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { api, getErrorMessage } from '@/lib/api-client';
 import { useAuthStore } from '@/lib/auth-store';
 import { useRouter } from '@/navigation';
@@ -20,6 +21,7 @@ declare global {
  * redirects exactly like the normal email/password login does. */
 export function GoogleSignInButton() {
   const t = useTranslations('common');
+  const uz = useLocale() === 'uz';
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const inFlight = useRef(false);
@@ -34,7 +36,7 @@ export function GoogleSignInButton() {
     setLoading(true);
     setError('');
     try {
-      const { data } = await api.post('/auth/google', { credential: response.credential });
+      const { data } = await api.post('/auth/google', { credential: response.credential }, { timeout: 75000 });
       const user = data.user ?? (await api.get('/auth/me', {
         headers: { Authorization: `Bearer ${data.access_token}` },
       })).data;
@@ -42,7 +44,11 @@ export function GoogleSignInButton() {
       setUser(user);
       router.replace(user.is_superuser ? '/admin' : user.onboarding_completed ? '/dashboard' : '/onboarding');
     } catch (cause) {
-      setError(getErrorMessage(cause));
+      const timeout = axios.isAxiosError(cause) && cause.code === 'ECONNABORTED';
+      const fallback = timeout
+        ? (uz ? 'Server javob berishga ulgurmadi. Google orqali qayta urinib ko‘ring.' : 'The server took too long to respond. Try Google sign-in again.')
+        : (uz ? 'Google orqali kirib bo‘lmadi. Qayta urinib ko‘ring.' : 'Google sign-in could not finish. Please try again.');
+      setError(getErrorMessage(cause, fallback));
     } finally {
       inFlight.current = false;
       setLoading(false);
