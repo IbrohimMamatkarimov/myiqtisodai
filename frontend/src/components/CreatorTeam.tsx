@@ -30,14 +30,6 @@ export function CreatorTeam({brand,accent}:{brand:string;accent:string}){
        <p className="creator-team-bio">{english?"I study Computer Science at Central Asian University (CAU).":"Central Asian University (CAU)da Computer Science yo‘nalishida o‘qiyman."}</p>
       </div>
      </article>
-     <article className="creator-team-identity" aria-labelledby="creator-cofounder-name">
-      <img className="creator-team-portrait" src="/cofounder-portrait.webp" alt="" width={320} height={400}/>
-      <div>
-       <p className="creator-team-eyebrow">Cofounder</p>
-       <h2 id="creator-cofounder-name">{english?"Ilxomov Islombek":"Islombek Ilxomov"}</h2>
-       <p className="creator-team-bio">{english?"I study finance at Central Asian University (CAU).":"Central Asian University (CAU)da moliya yo‘nalishida o‘qiyman."}</p>
-      </div>
-     </article>
     </div>
     <a className="creator-team-contact" href="https://t.me/ibrohimmamatkarimov" target="_blank" rel="noopener noreferrer"><span><small>{english?"LET’S CONNECT":"BOG‘LANISH UCHUN"}</small><strong>@ibrohimmamatkarimov</strong></span><ArrowUpRight size={22}/></a>
    </div>
@@ -92,13 +84,11 @@ export function CreatorTeam({brand,accent}:{brand:string;accent:string}){
 .creator-team-cover{height:74px!important;padding:25px 30px!important;background:linear-gradient(112deg,color-mix(in srgb,var(--creator-accent) 30%,#152026),var(--creator-accent))}
 .creator-team-identity{display:grid;grid-template-columns:clamp(76px,23vw,124px) minmax(0,1fr);gap:clamp(12px,4vw,26px);align-items:center}
 .creator-team-portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 43%;border-radius:16px;background:#e7e5e0;border:1px solid color-mix(in srgb,var(--creator-accent) 20%,transparent);box-shadow:0 6px 18px #15202614}
-.creator-team-dialog{width:min(820px,calc(100vw - 28px))}
-.creator-team-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
-.creator-team-people .creator-team-identity{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:18px;padding:20px;border:1px solid #e2e7e6;border-radius:18px;background:#f8faf7}
-.creator-team-people .creator-team-portrait{width:min(100%,180px);justify-self:center}
+.creator-team-people{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:22px}
+.creator-team-people .creator-team-identity{align-items:center;padding:clamp(12px,4vw,20px);border:1px solid #e2e7e6;border-radius:18px;background:#f8faf7}
 .creator-team-people .creator-team-identity h2{font-size:clamp(21px,4vw,28px)!important;overflow-wrap:anywhere}
 .creator-team-bio{margin:10px 0 0;color:#536168;font-size:15px;line-height:1.65}
-@media(max-width:620px){.creator-team-people{grid-template-columns:minmax(0,1fr)}}
+
 .creator-team-identity h2 span{display:block;color:inherit;overflow-wrap:anywhere}
 .creator-team-identity .creator-team-eyebrow{margin-bottom:8px;font-size:clamp(13px,3.6vw,16px);line-height:1.35;letter-spacing:.025em}
 @media(max-width:420px){.creator-team-identity h2{font-size:clamp(17px,5.8vw,27px)!important}.creator-team-cover{padding-inline:22px!important}}
